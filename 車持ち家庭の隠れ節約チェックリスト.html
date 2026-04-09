@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>車持ち家庭の隠れ節約チェックリスト｜家計改善ロードマップ特典</title>
+<style>
+  :root{
+    --bg:#fdf9f3;
+    --card:#ffffff;
+    --ink:#3a3431;
+    --sub:#7a716c;
+    --accent:#e89b6c;
+    --accent-soft:#fbe9d8;
+    --line:#ece4db;
+    --check:#8bbf7a;
+    --check-soft:#e8f3e2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.8;
+    font-size:16px;
+    padding:20px 16px 60px;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  header{text-align:center;padding:28px 0 20px}
+  .hero-icon{width:72px;height:72px;margin:0 auto 10px;display:block;color:var(--accent)}
+  .item-icon{width:32px;height:32px;flex-shrink:0;color:var(--accent)}
+  .threads-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    margin-top:14px;
+    padding:10px 20px;
+    background:var(--ink);
+    color:#fff;
+    border-radius:24px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+  }
+  .threads-link svg{width:18px;height:18px}
+  .badge{
+    display:inline-block;
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:12px;
+    font-weight:bold;
+    padding:6px 14px;
+    border-radius:20px;
+    margin-bottom:14px;
+    letter-spacing:0.05em;
+  }
+  h1{font-size:24px;line-height:1.5;margin-bottom:12px}
+  .lead{font-size:14px;color:var(--sub);line-height:1.9}
+
+  .progress-card{
+    background:var(--card);
+    border-radius:16px;
+    padding:20px 22px;
+    margin-bottom:22px;
+    border:1px solid var(--line);
+    text-align:center;
+  }
+  .progress-label{font-size:13px;color:var(--sub);margin-bottom:8px}
+  .progress-count{font-size:26px;font-weight:bold;color:var(--accent);margin-bottom:10px}
+  .progress-count span{font-size:16px;color:var(--sub);font-weight:normal}
+  .bar{
+    width:100%;
+    height:10px;
+    background:var(--accent-soft);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--accent),#f0b989);
+    width:0%;
+    transition:width 0.4s ease;
+  }
+  .reset-btn{
+    margin-top:14px;
+    background:none;
+    border:1px solid var(--line);
+    color:var(--sub);
+    font-size:12px;
+    padding:6px 14px;
+    border-radius:14px;
+    cursor:pointer;
+  }
+
+  .intro{
+    background:var(--card);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:22px;
+    border:1px solid var(--line);
+  }
+  .intro p{font-size:14.5px;color:var(--sub);margin-bottom:10px}
+  .intro p:last-child{margin-bottom:0}
+  .intro strong{color:var(--ink)}
+
+  .item{
+    background:var(--card);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:18px;
+    border:1px solid var(--line);
+    box-shadow:0 2px 10px rgba(232,155,108,0.04);
+    transition:opacity 0.3s;
+  }
+  .item.done{opacity:0.55}
+  .item.done .item-title{text-decoration:line-through;color:var(--sub)}
+
+  .item-header{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  .num{
+    flex-shrink:0;
+    background:var(--accent);
+    color:#fff;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    text-align:center;
+    line-height:28px;
+    font-size:14px;
+    font-weight:bold;
+  }
+  .item-title{
+    flex:1;
+    font-size:18px;
+    line-height:1.5;
+    font-weight:bold;
+    padding-top:2px;
+  }
+
+  .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{
+    background:var(--accent-soft);
+    color:var(--accent);
+    font-size:11px;
+    font-weight:bold;
+    padding:4px 10px;
+    border-radius:12px;
+  }
+  .tag.save{background:var(--check-soft);color:#5a8c4a}
+
+  .desc{font-size:14px;color:var(--sub);margin-bottom:14px}
+
+  .skip-btn{
+    width:100%;
+    background:var(--check-soft);
+    border:1px dashed var(--check);
+    color:#5a8c4a;
+    font-size:13px;
+    font-weight:bold;
+    padding:10px;
+    border-radius:10px;
+    margin-bottom:12px;
+    cursor:pointer;
+    transition:all 0.2s;
+  }
+  .skip-btn:active{transform:scale(0.98)}
+  .skip-btn.active{background:var(--check);color:#fff;border-style:solid}
+
+  .steps{
+    background:#fbf6ee;
+    border-radius:10px;
+    padding:14px 16px;
+  }
+  .steps-label{
+    font-size:12px;
+    font-weight:bold;
+    color:var(--accent);
+    margin-bottom:10px;
+    letter-spacing:0.05em;
+  }
+  .step{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px dashed var(--line);
+    cursor:pointer;
+    user-select:none;
+  }
+  .step:last-child{border-bottom:none}
+  .step input[type="checkbox"]{
+    flex-shrink:0;
+    width:22px;
+    height:22px;
+    margin-top:2px;
+    cursor:pointer;
+    accent-color:var(--check);
+  }
+  .step-text{
+    flex:1;
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--ink);
+  }
+  .step input:checked + .step-text{
+    text-decoration:line-through;
+    color:var(--sub);
+  }
+
+  .warn{
+    background:#fff3ef;
+    border-left:3px solid var(--accent);
+    padding:10px 14px;
+    margin-top:12px;
+    border-radius:6px;
+    font-size:13px;
+  }
+  .warn b{color:var(--accent)}
+
+  .celebrate{
+    display:none;
+    text-align:center;
+    background:linear-gradient(135deg,#fbe9d8,#e8f3e2);
+    border-radius:16px;
+    padding:28px 22px;
+    margin-bottom:22px;
+    border:2px solid var(--accent);
+  }
+  .celebrate.show{display:block}
+  .celebrate h3{font-size:20px;margin-bottom:8px;color:var(--accent)}
+  .celebrate p{font-size:14px;color:var(--ink);line-height:1.8}
+
+  footer{
+    text-align:center;
+    margin-top:28px;
+    padding:24px 20px;
+    background:var(--card);
+    border-radius:16px;
+    border:1px solid var(--line);
+  }
+  footer p{font-size:13px;color:var(--sub);line-height:1.9}
+  footer .sign{margin-top:10px;font-weight:bold;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg class="hero-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 40 L14 26 Q15 22 19 22 L45 22 Q49 22 50 26 L54 40"/>
+      <path d="M8 40 L56 40 L56 48 L50 48 L50 44 L14 44 L14 48 L8 48 Z"/>
+      <circle cx="18" cy="46" r="4" fill="currentColor"/>
+      <circle cx="46" cy="46" r="4" fill="currentColor"/>
+      <path d="M18 28 L46 28"/>
+    </svg>
+    <span class="badge">家計改善ロードマップ｜購入者特典</span>
+    <h1>車持ち家庭の<br>隠れ節約チェックリスト</h1>
+    <p class="lead">知らないだけで、<br>年間1〜3万円こっそり損してるかも</p>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-label">今の進み具合</div>
+    <div class="progress-count"><span id="done">0</span> / <span id="total">0</span> <span>ステップ完了</span></div>
+    <div class="bar"><div class="bar-fill" id="bar"></div></div>
+    <button class="reset-btn" onclick="resetAll()">すべてリセット</button>
+  </div>
+
+  <div class="celebrate" id="celebrate">
+    <h3>全部クリア！すごい！</h3>
+    <p>あなたの車まわりの節約設定、<br>もう隙がありません。<br>浮いたお金で家族でお出かけしよ〜</p>
+  </div>
+
+  <div class="intro">
+    <p>車は買ったあとも、<strong>ガソリン・保険・車検・高速代</strong>とずっとお金がかかります。</p>
+    <p>でもこの中には、<strong>一度設定するだけで勝手に節約してくれる</strong>ものがいくつもあります。</p>
+    <p>今日ひとつだけでも進めてみてくださいね。</p>
+    <p style="margin-top:12px;font-size:13px">設定済みの項目は「<strong>すでにやってる・一括チェック</strong>」ボタンで飛ばせます。</p>
+  </div>
+
+  <div id="items"></div>
+
+  <footer>
+    <p>上から順番にやらなくて大丈夫。<br>「今日できそうなもの1つだけ」<br>進めてみてくださいね。</p>
+    <p>1つ整えるごとに、<br>あなたの家計は<br>ちゃんとラクになっていきます。</p>
+    <p class="sign">— 家計改善ロードマップ ぽん</p>
+    <a class="threads-link" href="https://www.threads.net/@pon_money" target="_blank" rel="noopener">
+      <svg viewBox="0 0 192 192" fill="currentColor"><path d="M141.537 88.988c-.61-.293-1.23-.574-1.854-.844-1.09-20.08-12.058-31.58-30.479-31.7-11.153-.07-20.422 4.61-26.128 13.18l10.25 7.03c4.26-6.46 10.95-7.84 15.88-7.84h.165c6.14.04 10.77 1.82 13.76 5.3 2.18 2.53 3.63 6.04 4.35 10.48-5.42-.92-11.28-1.2-17.55-.85-17.66.99-29.01 11.28-28.25 25.54.39 7.24 3.99 13.47 10.15 17.53 5.21 3.43 11.93 5.11 18.92 4.71 9.23-.53 16.47-4.03 21.52-10.42 3.84-4.85 6.26-11.13 7.35-19 4.45 2.68 7.75 6.21 9.57 10.46 3.11 7.22 3.29 19.07-6.37 28.72-8.46 8.45-18.63 12.1-34.02 12.22-17.07-.12-29.98-5.6-38.37-16.27-7.85-9.99-11.91-24.43-12.06-42.91.15-18.48 4.21-32.92 12.06-42.91 8.39-10.67 21.29-16.15 38.37-16.27 17.2.12 30.33 5.63 39.03 16.37 4.26 5.27 7.47 11.89 9.58 19.57l12.3-3.29c-2.57-9.47-6.6-17.61-12.06-24.37-11.15-13.78-27.45-20.85-48.44-21H98.81c-20.95.14-37.06 7.24-47.9 21.07-9.64 12.31-14.62 29.44-14.79 50.9v.12c.17 21.46 5.14 38.6 14.79 50.9 10.85 13.84 26.95 20.93 47.9 21.07h.04c18.64-.13 31.77-5.01 42.59-15.82 14.15-14.14 13.73-31.86 9.06-42.71-3.34-7.76-9.7-14.07-18.44-18.23Zm-29.94 32.56c-7.73.43-15.76-3.03-16.15-10.3-.29-5.39 3.84-11.4 16.63-12.13 1.47-.08 2.91-.13 4.33-.13 4.63 0 8.97.45 12.93 1.32-1.47 18.41-10.11 21-17.74 21.25Z"/></svg>
+      ぽんのThreadsをフォロー
+    </a>
+  </footer>
+
+</div>
+
+<script>
+const icons = {
+  etc:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="36" height="22" rx="2"/><path d="M6 22 L42 22"/><text x="24" y="32" text-anchor="middle" font-size="8" font-weight="bold" fill="currentColor" stroke="none">ETC</text></svg>',
+  gas:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42 L10 10 Q10 8 12 8 L28 8 Q30 8 30 10 L30 42"/><path d="M8 42 L32 42"/><path d="M14 14 L26 14 L26 22 L14 22 Z"/><path d="M30 20 L36 20 L36 34 Q36 38 40 38 Q40 34 40 30 L40 18 L35 13"/></svg>',
+  insurance:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L38 12 L38 24 Q38 34 24 42 Q10 34 10 24 L10 12 Z"/><path d="M18 24 L22 28 L30 20"/></svg>',
+  shaken:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="32" rx="2"/><path d="M14 18 L34 18"/><path d="M14 26 L26 26"/><path d="M14 34 L22 34"/><circle cx="34" cy="32" r="6"/><path d="M34 29 L34 32 L36 34"/></svg>',
+  maintenance:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="5"/><path d="M24 10 L24 14"/><path d="M24 34 L24 38"/><path d="M10 24 L14 24"/><path d="M34 24 L38 24"/><path d="M14 14 L17 17"/><path d="M31 31 L34 34"/><path d="M14 34 L17 31"/><path d="M31 17 L34 14"/></svg>',
+  highway:'<svg class="item-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42 L20 6"/><path d="M40 42 L28 6"/><path d="M22 14 L26 14"/><path d="M20 22 L28 22"/><path d="M18 30 L30 30"/><path d="M16 38 L32 38"/></svg>'
+};
+
+const data = [
+  {
+    id:"etc",
+    title:"ETCマイレージサービスに登録する",
+    time:"作業 約10分",
+    save:"年 数千〜1万円",
+    desc:"高速道路をよく使う人なら<br>絶対やってほしい設定。<br>クレカのポイントとは別に、<br>ETC利用額に応じて独自ポイントが貯まり、<br>自動で通行料金に充当されます。",
+    steps:[
+      "「ETCマイレージサービス」で検索してサイトを開く",
+      "ETCカード番号を手元に用意する",
+      "車載器管理番号を確認する（車検証ケース or 本体シールに記載）",
+      "サイトで新規登録フォームを入力する",
+      "「自動還元サービスを希望する」に必ずチェックを入れる",
+      "登録完了メールを確認して保存する"
+    ],
+    warn:"<b>注意</b>：自動還元をオフのままにしておくと、<br>貯まったポイントが期限切れで消滅します。<br>登録済みの人も一度設定を確認してください。"
+  },
+  {
+    id:"gas",
+    title:"ガソリン代は「給油アプリ＋提携カード」にまとめる",
+    time:"作業 約15分",
+    save:"年 5,000〜1.5万円",
+    desc:"いつも何となくガソリン入れてる人、<br>もったいないです。<br>アプリで一番安いスタンドを見つけて、<br>提携カードで給油するだけで<br>月数百円〜の差が出ます。",
+    steps:[
+      "「gogo.gs」か「楽天Car」アプリを1つダウンロード",
+      "近所のスタンドの価格を比較する",
+      "一番安いスタンド＋その提携カードを確認する",
+      "給油する店を1〜2箇所に固定する",
+      "財布から不要なガソリンカードを抜く"
+    ]
+  },
+  {
+    id:"insurance",
+    title:"自動車保険を「ネット型」で見直す",
+    time:"作業 約30分",
+    save:"年 1〜3万円",
+    desc:"ディーラーや代理店で<br>そのまま入っている人は、<br>ネット型の見積もりを取るだけで<br>年間1〜3万円下がるケースが多いです。<br>補償内容はほぼ同じで、<br>保険料だけ安くなります。",
+    steps:[
+      "今の保険証券を手元に用意する（補償内容の確認用）",
+      "「自動車保険 一括見積もり」サイトで現状を入力",
+      "3〜5社の見積もり結果を比較する",
+      "今の補償と同じか手厚い会社を選ぶ",
+      "更新月をカレンダーに入れる（更新1ヶ月前に切替準備）",
+      "切替時に等級が引き継がれるか確認する"
+    ],
+    warn:"<b>ポイント</b>：等級は引き継がれるので、<br>安くなっても損しません。<br>補償内容は今と同じか<br>手厚い方を選んでくださいね。"
+  },
+  {
+    id:"shaken",
+    title:"車検は「早割・事前見積もり」で比較する",
+    time:"作業 約20分",
+    save:"1回 1〜3万円",
+    desc:"ディーラー任せにすると<br>一番高くなりがち。<br>早めに動くだけで割引が効いたり、<br>複数業者の見積もりで<br>数万円の差が出たりします。",
+    steps:[
+      "車検満了日を車検証で確認する",
+      "満了日の3〜4ヶ月前にカレンダーに予定を入れる",
+      "ディーラーで見積もりを取る",
+      "カー用品店（オートバックス等）で見積もりを取る",
+      "車検専門店（ホリデー車検等）で見積もりを取る",
+      "早期予約割引が使えるところを選んで予約する"
+    ]
+  },
+  {
+    id:"maintenance",
+    title:"タイヤ・オイル交換は使い分ける",
+    time:"作業 約10分",
+    save:"年 5,000〜1万円",
+    desc:"ディーラーで全部やると高いけど、<br>消耗品系はカー用品店の方が断然安いです。<br>「点検はディーラー、<br>消耗品はカー用品店」と<br>決めておくとラク。",
+    steps:[
+      "近所のカー用品店を1店決める",
+      "その店の会員カードを作る（無料のことが多い）",
+      "アプリを入れてクーポン通知をオンにする",
+      "オイル交換はその店に固定する",
+      "タイヤ交換時期にネットでタイヤ価格をチェックするクセをつける"
+    ]
+  },
+  {
+    id:"highway",
+    title:"高速の「時間帯割引」を覚えておく",
+    time:"作業 約5分",
+    save:"1回 数百〜数千円",
+    desc:"同じ区間でも、<br>走る時間帯によって料金が変わります。<br>家族でお出かけするなら<br>知っておくだけで毎回お得に。",
+    steps:[
+      "深夜割引（0〜4時走行で30%オフ）を覚える",
+      "休日割引（土日祝の地方部で30%オフ）を覚える",
+      "平日朝夕割引（ETCマイレージ登録者限定）を覚える",
+      "家族旅行のルートを出発時間から逆算するクセをつける"
+    ]
+  }
+];
+
+const STORAGE_KEY = "car-savings-checklist-v1";
+let state = {};
+
+function loadState(){
+  try{
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved) state = JSON.parse(saved);
+  }catch(e){}
+  data.forEach(item=>{
+    if(!state[item.id]) state[item.id] = new Array(item.steps.length).fill(false);
+  });
+}
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+
+function render(){
+  const container = document.getElementById("items");
+  container.innerHTML = "";
+  data.forEach((item,idx)=>{
+    const allDone = state[item.id].every(v=>v);
+    const div = document.createElement("div");
+    div.className = "item" + (allDone ? " done" : "");
+    div.innerHTML = `
+      <div class="item-header">
+        <div class="num">${idx+1}</div>
+        ${icons[item.id]||''}
+        <div class="item-title">${item.title}</div>
+      </div>
+      <div class="meta">
+        <span class="tag">${item.time}</span>
+        <span class="tag save">${item.save}</span>
+      </div>
+      <div class="desc">${item.desc}</div>
+      <button class="skip-btn ${allDone?'active':''}" onclick="toggleAll('${item.id}')">
+        ${allDone ? '✓ すでにやってる（全部チェック済み）' : 'すでにやってる・一括チェック'}
+      </button>
+      <div class="steps">
+        <div class="steps-label">今すぐやる手順</div>
+        ${item.steps.map((s,i)=>`
+          <label class="step">
+            <input type="checkbox" ${state[item.id][i]?'checked':''} onchange="toggleStep('${item.id}',${i})">
+            <span class="step-text">${s}</span>
+          </label>
+        `).join("")}
+      </div>
+      ${item.warn ? `<div class="warn">${item.warn}</div>` : ''}
+    `;
+    container.appendChild(div);
+  });
+  updateProgress();
+}
+
+function toggleStep(id,i){
+  state[id][i] = !state[id][i];
+  saveState();
+  render();
+}
+function toggleAll(id){
+  const item = data.find(d=>d.id===id);
+  const allDone = state[id].every(v=>v);
+  state[id] = new Array(item.steps.length).fill(!allDone);
+  saveState();
+  render();
+}
+function resetAll(){
+  if(!confirm("すべてのチェックをリセットしますか？")) return;
+  data.forEach(item=>{
+    state[item.id] = new Array(item.steps.length).fill(false);
+  });
+  saveState();
+  render();
+}
+function updateProgress(){
+  let total = 0, done = 0;
+  data.forEach(item=>{
+    total += item.steps.length;
+    done += state[item.id].filter(v=>v).length;
+  });
+  document.getElementById("done").textContent = done;
+  document.getElementById("total").textContent = total;
+  document.getElementById("bar").style.width = (total?done/total*100:0) + "%";
+  document.getElementById("celebrate").classList.toggle("show", total>0 && done===total);
+}
+
+loadState();
+render();
+</script>
+</body>
+</html>
